@@ -4,7 +4,6 @@ export const portfolioData = {
     role: "Cloud / IoT Engineer & Team Lead",
     tagline: "8+ Years Engineering Resilient Cloud, IoT & Enterprise Infrastructure",
     email: "iamgirindra@gmail.com",
-    phone: "+91 9595066233",
     location: "Pune, India",
     linkedin: "https://www.linkedin.com/in/girindrag/",
     github: "https://github.com/girindrag",
@@ -90,6 +89,8 @@ export const portfolioData = {
       id: "iot-fleet-manager",
       title: "Edge IoT Fleet Automation",
       category: "IoT / DevOps",
+      filterGroup: "Cloud & IoT",
+      type: "Case Study",
       description: "Automated provisioning and orchestration engine for distributed edge IoT and camera nodes running hardened Debian 11 containers.",
       highlights: [
         "Zero-touch automated onboarding via Ansible playbooks",
@@ -97,12 +98,26 @@ export const portfolioData = {
         "Integrated camera feeds and hardware API integration"
       ],
       tags: ["Docker", "Debian 11", "Ansible", "Azure IoT", "Bash"],
-      stars: 42,
+      terminal: {
+        title: "ARCH_MONITOR.LOG",
+        status: "STATUS: HEALTHY",
+        cmd: "$ docker ps --format 'table {{.Names}}\\t{{.Status}}'",
+        lines: [
+          "edge-fleet-telemetry    Up 42 days (healthy)",
+          "edge-camera-pipeline    Up 42 days (healthy)",
+          "ansible-agent-worker    Up 42 days (healthy)"
+        ],
+        ok: "[OK] Debian 11 security baseline verified",
+        footerLabel: "SCALE FACTOR",
+        footerValue: "EDGE FLEET"
+      }
     },
     {
       id: "sbi-datacenter-automation",
-      title: "SBI Enterprise Data Center Infrastructure",
+      title: "SBI Enterprise Data Center",
       category: "Infrastructure",
+      filterGroup: "Cloud & IoT",
+      type: "Case Study",
       description: "High-availability management system for 400+ physical and virtual enterprise nodes for State Bank of India (SBI-ITFO).",
       highlights: [
         "Automated HP Blade & Superdome operational maintenance",
@@ -110,12 +125,26 @@ export const portfolioData = {
         "10x scaling capacity support with 99.99% uptime delivery"
       ],
       tags: ["HP-UX", "RHEL", "Superdome", "Python", "Ansible"],
-      stars: 56,
+      terminal: {
+        title: "SBI_CLUSTER.LOG",
+        status: "STATUS: ACTIVE",
+        cmd: "$ hpux-cluster status --datacenter sbi-itfo",
+        lines: [
+          "BLADE_CHASSIS_01..16    [400+ Nodes Active]",
+          "SUPERDOME_CLUSTER_A     [100% Core Redundancy]",
+          "ASM_DISK_GROUPS         [Rebalanced / Zero-Loss]"
+        ],
+        ok: "[OK] 24/7 SLA Target: 99.99% Delivered",
+        footerLabel: "SCALE FACTOR",
+        footerValue: "10x ENTERPRISE"
+      }
     },
     {
       id: "azure-cloud-telemetry",
-      title: "Azure IoT Stream Telemetry Pipeline",
+      title: "Azure IoT Telemetry Pipeline",
       category: "Cloud",
+      filterGroup: "Cloud & IoT",
+      type: "Case Study",
       description: "Scalable cloud pipeline connecting edge device sensors and cameras to Azure IoT Hub with automated CI/CD workflows.",
       highlights: [
         "Kubernetes container deployment with declarative manifests",
@@ -123,12 +152,26 @@ export const portfolioData = {
         "Security-first device certificates and identity verification"
       ],
       tags: ["Azure IoT", "Kubernetes", "CI/CD", "Docker", "Python"],
-      stars: 38,
+      terminal: {
+        title: "IOT_HUB_STREAM.LOG",
+        status: "STATUS: STREAMING",
+        cmd: "$ az iot hub device-twin show --id edge-cam-01",
+        lines: [
+          "INGESTION_RATE: 45,000 events/sec",
+          "K8S_PODS: 12 Running / 0 Restarts",
+          "CERT_AUTH: Mutual TLS Enforced"
+        ],
+        ok: "[OK] Azure Certified Architecture Verified",
+        footerLabel: "PLATFORM",
+        footerValue: "AZURE IOT HUB"
+      }
     },
     {
       id: "terraform-iac-blueprints",
-      title: "Production Infrastructure as Code Modules",
+      title: "Production IaC Blueprints",
       category: "DevOps",
+      filterGroup: "Cloud & IoT",
+      type: "Case Study",
       description: "Modular Terraform scripts for provisioning resilient cloud virtual networks, storage accounts, and compute clusters.",
       highlights: [
         "Immutable infrastructure with automated policy enforcement",
@@ -136,7 +179,159 @@ export const portfolioData = {
         "Cost optimization and resource tagging best practices"
       ],
       tags: ["Terraform", "Azure", "Linux", "GitOps"],
-      stars: 29,
+      terminal: {
+        title: "TERRAFORM_PLAN.LOG",
+        status: "STATUS: COMPLIANT",
+        cmd: "$ terraform plan -out=production.tfplan",
+        lines: [
+          "module.vnet: Refreshing state...",
+          "module.aks_cluster: Ready for rollout",
+          "Plan: 38 to add, 0 to change, 0 to destroy"
+        ],
+        ok: "[OK] Policy as Code: Compliant",
+        footerLabel: "METHODOLOGY",
+        footerValue: "IMMUTABLE IAC"
+      }
+    },
+    {
+      id: "devops-mastery-course",
+      title: "DevOps Mastery Course",
+      category: "Open Source Course",
+      filterGroup: "Courses",
+      type: "Open Source",
+      repoUrl: "https://github.com/girindrag/devops-mastery-course",
+      description: "Hands-on 8-track (40-day) DevOps & Infrastructure mastery course covering Linux, Networking, Bash, Git, GitHub Actions, Docker, Terraform, and Kubernetes.",
+      highlights: [
+        "8 structured tracks spanning 40 days of practical labs",
+        "Covers CI/CD pipelines, containers, IaC, and orchestration",
+        "Open-source reference curriculum on GitHub"
+      ],
+      tags: ["Linux", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Bash"],
+      terminal: {
+        title: "REPO_INSPECT.SH",
+        status: "PUBLIC REPO",
+        cmd: "$ gh repo view girindrag/devops-mastery-course",
+        lines: [
+          "tracks:  8  (40-day guided roadmap)",
+          "stack:   Linux · Networking · Bash · Git",
+          "infra:   Docker · Terraform · K8s · CI/CD"
+        ],
+        ok: "[OK] Available free on GitHub",
+        footerLabel: "SOURCE",
+        footerValue: "GITHUB / OPEN"
+      }
+    },
+    {
+      id: "python-mastery-course",
+      title: "Python Mastery Course",
+      category: "Open Source Course",
+      filterGroup: "Courses",
+      type: "Open Source",
+      repoUrl: "https://github.com/girindrag/python-mastery-course",
+      description: "30-day hands-on Python & macOS automation course featuring an interactive CLI practice runner, exercises, automated tests, and cheatsheets.",
+      highlights: [
+        "Interactive CLI runner for daily hands-on practice",
+        "Includes exercises, test suites, and quick-reference cheatsheets",
+        "Focused on real-world scripting and workflow automation"
+      ],
+      tags: ["Python", "Automation", "CLI", "Scripting", "Testing"],
+      terminal: {
+        title: "PRACTICE_RUNNER.PY",
+        status: "PUBLIC REPO",
+        cmd: "$ gh repo view girindrag/python-mastery-course",
+        lines: [
+          "duration: 30-day progressive curriculum",
+          "format:   CLI practice runner + test suite",
+          "extras:   Automation labs & cheatsheets"
+        ],
+        ok: "[OK] Ready to clone and practice",
+        footerLabel: "LANGUAGE",
+        footerValue: "PYTHON"
+      }
+    },
+    {
+      id: "bash-shell-scripting",
+      title: "Bash Shell Scripting",
+      category: "Open Source Course",
+      filterGroup: "Courses",
+      type: "Open Source",
+      repoUrl: "https://github.com/girindrag/Bash-Shell-Scripting",
+      description: "Zero-to-production Bash scripting curriculum for SRE & DevOps engineers with sysmesh-cli patterns and a printable PDF handbook.",
+      highlights: [
+        "Production-grade shell patterns built around sysmesh-cli",
+        "Tailored for SRE, Linux administration, and DevOps workflows",
+        "Includes a printable PDF handbook for offline reference"
+      ],
+      tags: ["Bash", "Linux", "SRE", "DevOps", "Shell Scripting"],
+      terminal: {
+        title: "BASH_CURRICULUM.SH",
+        status: "PUBLIC REPO",
+        cmd: "$ gh repo view girindrag/Bash-Shell-Scripting",
+        lines: [
+          "scope:    Zero-to-production Bash for SRE",
+          "patterns: sysmesh-cli automation blueprints",
+          "export:   Printable PDF handbook included"
+        ],
+        ok: "[OK] Verified for Linux & DevOps teams",
+        footerLabel: "AUDIENCE",
+        footerValue: "SRE / DEVOPS"
+      }
+    },
+    {
+      id: "mi-tv-launcher",
+      title: "MI TV Apple-Style Launcher",
+      category: "Android TV App",
+      filterGroup: "Apps",
+      type: "Open Source",
+      repoUrl: "https://github.com/girindrag/MI-TV-launcher-apple-style",
+      description: "Apple TV (tvOS) inspired custom launcher for Xiaomi Android TV with a live IMDb trending screensaver, remote hotkey handling, and Control Center.",
+      highlights: [
+        "tvOS-inspired clean glass interface built for Android TV",
+        "Live IMDb trending screensaver and custom remote hotkeys",
+        "Integrated Control Center overlay for quick system access"
+      ],
+      tags: ["Android TV", "tvOS UI", "Xiaomi", "IMDb", "Screensaver"],
+      terminal: {
+        title: "TVOS_LAUNCHER.LOG",
+        status: "PUBLIC REPO",
+        cmd: "$ adb shell am start -n launcher/.MainActivity",
+        lines: [
+          "ui_theme:    tvOS glassmorphism shell",
+          "screensaver: Live IMDb trending feed",
+          "controls:    Remote hotkeys + Control Center"
+        ],
+        ok: "[OK] Custom launcher active on Android TV",
+        footerLabel: "TARGET",
+        footerValue: "XIAOMI ANDROID TV"
+      }
+    },
+    {
+      id: "partydj",
+      title: "Party DJ PWA",
+      category: "Web App / PWA",
+      filterGroup: "Apps",
+      type: "Open Source",
+      repoUrl: "https://github.com/girindrag/partydj",
+      description: "Installable party-set PWA that reads the room (languages, vibe, crowd, artists) and builds a 30-song Hindi / Punjabi / Bollywood set starting every track at its hook with crossfading.",
+      highlights: [
+        "Hook-first playback with automatic crossfading between tracks",
+        "Installable offline-capable PWA built with TypeScript & Vite",
+        "Saved sets, lock-screen media controls, and screen wake-lock"
+      ],
+      tags: ["TypeScript", "PWA", "Web Audio", "Vite", "Offline-First"],
+      terminal: {
+        title: "PARTYDJ_PWA.LOG",
+        status: "PUBLIC REPO",
+        cmd: "$ pnpm build && pnpm preview",
+        lines: [
+          "setlist:  30 tracks (hook-start + crossfade)",
+          "genres:   Hindi · Punjabi · Bollywood · Regional",
+          "features: Offline shell · MediaSession · WakeLock"
+        ],
+        ok: "[OK] Installable full-screen PWA ready",
+        footerLabel: "STACK",
+        footerValue: "TYPESCRIPT PWA"
+      }
     }
   ],
 

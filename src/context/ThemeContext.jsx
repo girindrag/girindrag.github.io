@@ -35,6 +35,10 @@ export function ThemeProvider({ children }) {
       root.classList.remove('dark');
       root.style.colorScheme = 'light';
     }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0B0B0B' : '#F8F6F0');
+    }
     try {
       localStorage.setItem('portfolio_theme', theme);
     } catch (e) {
@@ -45,15 +49,21 @@ export function ThemeProvider({ children }) {
   // Global keyboard shortcut 'T' to toggle theme
   useEffect(() => {
     const handleKeyDown = (e) => {
-      // Don't trigger if user is focused inside an input or textarea
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = document.activeElement;
+      if (
+        el &&
+        (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable)
+      ) {
+        return;
+      }
       if (e.key === 't' || e.key === 'T') {
         toggleTheme();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [theme]);
+  }, []);
 
   const toggleTheme = () => {
     soundEngine.playClick();

@@ -1,25 +1,42 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { ArrowLeft, ArrowRight, ExternalLink, Activity, Server, Cpu, Layers } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { GithubIcon } from './Icons';
+
+const FILTER_OPTIONS = ['All', 'Cloud & IoT', 'Courses', 'Apps'];
 
 export default function TomCurvedShowcase() {
   const { projects } = portfolioData;
+  const [activeFilter, setActiveFilter] = useState('All');
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const curProject = projects[activeIdx];
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === 'All') return projects;
+    return projects.filter((p) => p.filterGroup === activeFilter);
+  }, [projects, activeFilter]);
+
+  const safeIdx = activeIdx >= filteredProjects.length ? 0 : activeIdx;
+  const curProject = filteredProjects[safeIdx];
+
+  const handleFilterChange = (filter) => {
+    setActiveFilter(filter);
+    setActiveIdx(0);
+  };
 
   const nextProject = () => {
-    setActiveIdx((prev) => (prev + 1) % projects.length);
+    setActiveIdx((prev) => (prev + 1) % filteredProjects.length);
   };
 
   const prevProject = () => {
-    setActiveIdx((prev) => (prev - 1 + projects.length) % projects.length);
+    setActiveIdx((prev) => (prev - 1 + filteredProjects.length) % filteredProjects.length);
   };
+
+  const formatNum = (n) => String(n).padStart(2, '0');
 
   return (
     <section id="work" className="py-24 sm:py-36 px-5 sm:px-12 max-w-7xl mx-auto border-t border-[#E7E1D7]/[0.1] relative z-10">
       {/* Eyebrow & Project Counter */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-8 border-b border-[#E7E1D7]/[0.1] mb-12 gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-8 border-b border-[#E7E1D7]/[0.1] mb-8 gap-4">
         <div>
           <div className="text-xs font-mono tracking-widest text-[#F34213] uppercase mb-2">
             WHAT Y<span className="playfair-o">O</span>U’RE HERE F<span className="playfair-o">O</span>R (I GUESS)
@@ -32,20 +49,24 @@ export default function TomCurvedShowcase() {
         {/* Counter & Controls */}
         <div className="flex items-center space-x-6">
           <div className="font-mono text-lg font-bold tracking-widest text-[#E7E1D7]">
-            0{activeIdx + 1}/0{projects.length}
+            {formatNum(safeIdx + 1)}/{formatNum(filteredProjects.length)}
           </div>
 
           <div className="flex items-center space-x-2">
             <button
+              type="button"
               onClick={prevProject}
-              className="w-12 h-12 rounded-full tom-glass hover:bg-white/[0.15] text-[#E7E1D7] hover:text-[#F34213] flex items-center justify-center transition-all duration-150 active:scale-95"
+              disabled={filteredProjects.length <= 1}
+              className="w-12 h-12 rounded-full tom-glass hover:bg-white/[0.15] text-[#E7E1D7] hover:text-[#F34213] disabled:opacity-40 flex items-center justify-center transition-all duration-150 active:scale-95"
               aria-label="Previous Project"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
             <button
+              type="button"
               onClick={nextProject}
-              className="w-12 h-12 rounded-full tom-glass hover:bg-white/[0.15] text-[#E7E1D7] hover:text-[#F34213] flex items-center justify-center transition-all duration-150 active:scale-95"
+              disabled={filteredProjects.length <= 1}
+              className="w-12 h-12 rounded-full tom-glass hover:bg-white/[0.15] text-[#E7E1D7] hover:text-[#F34213] disabled:opacity-40 flex items-center justify-center transition-all duration-150 active:scale-95"
               aria-label="Next Project"
             >
               <ArrowRight className="w-4 h-4" />
@@ -54,8 +75,35 @@ export default function TomCurvedShowcase() {
         </div>
       </div>
 
+      {/* Category Filter Bar */}
+      <div className="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filter projects by category">
+        {FILTER_OPTIONS.map((filter) => {
+          const count = filter === 'All' ? projects.length : projects.filter((p) => p.filterGroup === filter).length;
+          const isActive = activeFilter === filter;
+          return (
+            <button
+              key={filter}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleFilterChange(filter)}
+              className={`px-4 py-2.5 min-h-[44px] rounded-full font-mono text-xs uppercase tracking-widest border transition-all duration-150 flex items-center gap-2 ${
+                isActive
+                  ? 'bg-[#F34213] text-[#0B0B0B] border-[#F34213] font-bold shadow-[0_0_20px_rgba(243,66,19,0.28)]'
+                  : 'tom-glass text-[#8E8B83] hover:text-[#E7E1D7] border-[#E7E1D7]/[0.12]'
+              }`}
+            >
+              <span>{filter}</span>
+              <span className={`text-[10px] ${isActive ? 'text-[#0B0B0B]/80' : 'text-[#F34213]'}`}>
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Main 3D Curved Glass Container Showcase */}
-      <div 
+      <div
         className="relative rounded-3xl tom-glass-elevated border border-[#E7E1D7]/[0.15] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] project-card"
         data-cursor="view"
         data-cursor-text="Explore"
@@ -68,9 +116,9 @@ export default function TomCurvedShowcase() {
           </div>
 
           <div className="hidden sm:flex items-center space-x-3">
-            <span>CRT SHADER: ACTIVE</span>
+            <span>{curProject.type || 'PROJECT'}</span>
             <span>•</span>
-            <span className="text-[#F34213]">LATENCY: 0.12ms</span>
+            <span className="text-[#F34213]">{curProject.filterGroup}</span>
           </div>
         </div>
 
@@ -79,9 +127,14 @@ export default function TomCurvedShowcase() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Content (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
-              <span className="font-mono text-xs text-[#F34213] uppercase tracking-widest font-bold">
-                SYSTEM 0{activeIdx + 1}
-              </span>
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs text-[#F34213] uppercase tracking-widest font-bold">
+                  SYSTEM {formatNum(safeIdx + 1)}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border border-[#E7E1D7]/[0.15] text-[#8E8B83]">
+                  {curProject.type || 'Case Study'}
+                </span>
+              </div>
 
               <h3 className="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-[#E7E1D7] leading-[1.05]">
                 {curProject.title}
@@ -101,7 +154,7 @@ export default function TomCurvedShowcase() {
               </div>
 
               {/* Tags */}
-              <div className="flex flex-wrap gap-2 pt-4">
+              <div className="flex flex-wrap gap-2 pt-2">
                 {curProject.tags.map((tag) => (
                   <span
                     key={tag}
@@ -111,73 +164,66 @@ export default function TomCurvedShowcase() {
                   </span>
                 ))}
               </div>
+
+              {/* Repo Link CTA (for public GitHub projects) */}
+              {curProject.repoUrl && (
+                <div className="pt-2">
+                  <a
+                    href={curProject.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#F34213] hover:bg-white text-[#0B0B0B] font-mono font-bold text-xs uppercase tracking-widest transition-all duration-150 hover:scale-[1.02] active:scale-95"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                    <span>View on GitHub</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Right: Retro-Futuristic Terminal Display (5 cols) */}
-            <div className="lg:col-span-5 rounded-2xl dark-terminal-card border border-white/[0.12] p-5 font-mono text-xs shadow-inner space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-white/[0.08] text-[10px] text-[#8E8B83]">
-                <span>ARCH_MONITOR.LOG</span>
-                <span className="text-emerald-400">STATUS: HEALTHY</span>
+            {curProject.terminal && (
+              <div className="lg:col-span-5 rounded-2xl dark-terminal-card border border-white/[0.12] p-5 font-mono text-xs shadow-inner space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-white/[0.08] text-[10px] text-[#8E8B83]">
+                  <span>{curProject.terminal.title}</span>
+                  <span className="text-emerald-400">{curProject.terminal.status}</span>
+                </div>
+
+                <div className="space-y-1.5 text-xs text-[#8E8B83] overflow-x-auto">
+                  <div className="text-[#F34213] whitespace-nowrap">{curProject.terminal.cmd}</div>
+                  {curProject.terminal.lines.map((line, idx) => (
+                    <div key={idx} className="text-white whitespace-pre-wrap">{line}</div>
+                  ))}
+                  <div className="text-emerald-400 pt-2">{curProject.terminal.ok}</div>
+                </div>
+
+                <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] text-[#8E8B83]">
+                  <span>{curProject.terminal.footerLabel}</span>
+                  <span className="text-[#F34213] font-bold">{curProject.terminal.footerValue}</span>
+                </div>
               </div>
-
-              {activeIdx === 0 && (
-                <div className="space-y-1.5 text-xs text-[#8E8B83]">
-                  <div className="text-[#F34213]">{"$ docker ps --format 'table {{.Names}}\\t{{.Status}}'"}</div>
-                  <div className="text-white">edge-fleet-telemetry    Up 42 days (healthy)</div>
-                  <div className="text-white">edge-camera-pipeline    Up 42 days (healthy)</div>
-                  <div className="text-white">ansible-agent-worker    Up 42 days (healthy)</div>
-                  <div className="text-emerald-400 pt-2">[OK] Debian 11 security baseline verified</div>
-                </div>
-              )}
-
-              {activeIdx === 1 && (
-                <div className="space-y-1.5 text-xs text-[#8E8B83]">
-                  <div className="text-[#F34213]">$ hpux-cluster status --datacenter sbi-itfo</div>
-                  <div className="text-white">BLADE_CHASSIS_01..16    [400+ Nodes Active]</div>
-                  <div className="text-white">SUPERDOME_CLUSTER_A     [100% Core Redundancy]</div>
-                  <div className="text-white">ASM_DISK_GROUPS         [Rebalanced / Zero-Loss]</div>
-                  <div className="text-emerald-400 pt-2">[OK] 24/7 SLA Target: 99.99% Delivered</div>
-                </div>
-              )}
-
-              {activeIdx === 2 && (
-                <div className="space-y-1.5 text-xs text-[#8E8B83]">
-                  <div className="text-[#F34213]">$ az iot hub device-twin show --id slumber-cam</div>
-                  <div className="text-white">INGESTION_RATE: 45,000 events/sec</div>
-                  <div className="text-white">K8S_PODS: 12 Running / 0 Restarts</div>
-                  <div className="text-emerald-400 pt-2">[OK] Azure Certified Architecture Verified</div>
-                </div>
-              )}
-
-              {activeIdx === 3 && (
-                <div className="space-y-1.5 text-xs text-[#8E8B83]">
-                  <div className="text-[#F34213]">$ terraform plan -out=production.tfplan</div>
-                  <div className="text-white">Plan: 38 to add, 0 to change, 0 to destroy</div>
-                  <div className="text-emerald-400 pt-2">[OK] Policy as Code: Compliant</div>
-                </div>
-              )}
-
-              <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] text-[#8E8B83]">
-                <span>SCALE FACTOR</span>
-                <span className="text-[#F34213] font-bold">10x ENTERPRISE</span>
-              </div>
-            </div>
+            )}
           </div>
         </div>
 
         {/* Project Selector Scrub Bar */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-[#E7E1D7]/[0.1] bg-[#121212] showcase-scrub-bar">
-          {projects.map((p, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-[#E7E1D7]/[0.1] bg-[#121212] showcase-scrub-bar">
+          {filteredProjects.map((p, idx) => (
             <button
               key={p.id}
+              type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`p-4 text-left font-mono text-xs transition-colors border-r last:border-r-0 border-[#E7E1D7]/[0.1] ${
-                activeIdx === idx
+              className={`p-4 min-h-[56px] text-left font-mono text-xs transition-colors border-b sm:border-r border-[#E7E1D7]/[0.1] ${
+                safeIdx === idx
                   ? 'bg-[#F34213] text-[#0B0B0B] font-bold'
                   : 'text-[#8E8B83] hover:text-[#E7E1D7] hover:bg-white/[0.03]'
               }`}
             >
-              <div className="text-[10px] opacity-75">0{idx + 1}</div>
+              <div className="flex items-center justify-between text-[10px] opacity-75">
+                <span>{formatNum(idx + 1)}</span>
+                <span>{p.type}</span>
+              </div>
               <div className="truncate mt-0.5">{p.title}</div>
             </button>
           ))}

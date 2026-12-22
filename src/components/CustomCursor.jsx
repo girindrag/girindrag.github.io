@@ -12,10 +12,11 @@ export default function CustomCursor() {
   const [isDown, setIsDown] = useState(false);
 
   useEffect(() => {
-    // Only enable on devices with hover & fine pointer (mouse)
+    // Only enable on devices with hover & fine pointer (mouse) and without reduced motion
     if (typeof window === 'undefined') return;
     const isTouch = window.matchMedia('(hover: none) or (pointer: coarse)').matches;
-    if (isTouch) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isTouch || prefersReducedMotion) return;
 
     document.documentElement.classList.add('has-cur');
 

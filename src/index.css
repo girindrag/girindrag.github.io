@@ -619,5 +619,37 @@ html.light .terminal-window {
   border-color: rgba(18, 18, 20, 0.12) !important;
 }
 
+/* Mobile marquee GPU compositing hint */
+.animate-marquee {
+  will-change: transform;
+}
 
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
 
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-marquee,
+  .animate-four-dots,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-eq-4,
+  .animate-eq-5 {
+    animation: none !important;
+  }
+
+  .cur,
+  .cur-light {
+    display: none !important;
+  }
+}

@@ -15,17 +15,17 @@ This file tracks the current state, recent releases, and planned enhancements fo
 - [x] **Skills Ring & Masterclass Curriculum**: Added "SKILLS RING" to MENU and interactive section with 6 core pillars (Cloud, Kubernetes, Automation, Linux, Networking, Terraform) structured from Start to End with IoT and System Administrator application guides, verified CLI commands, and official documentation links.
 - [x] **Editorial Resume Page (`resume.html`)**: Clean standalone resume view styled with site typography, ATS-friendly semantic markup, and PDF download button.
 - [x] **CI/CD Reliability**: Fixed GitHub Actions workflow race condition by separating `build` and `deploy` jobs for 100% reliable GitHub Pages deployment.
-- [x] **Light & Dark Theme System**: Luxury Swiss brutalist light palette (porcelain `#F8F6F0` & obsidian `#121214`), header & dock toggle buttons, drawer selector, keyboard shortcut (`T`), localStorage persistence, and system preference detection.
+- [x] **Light & Dark Theme System**: Luxury Swiss brutalist light palette (porcelain `#F8F6F0` & obsidian `#121214`), header & dock toggle buttons, drawer selector, keyboard shortcut (`T` guarded against modifier keys), anti-FOUC bootstrap script, localStorage persistence, and system preference detection.
+- [x] **OG Meta Tags, Social Preview & SEO**: Added Open Graph / Twitter Card tags, generated `public/og-preview.png` (1200×630), canonical URL, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
+- [x] **Interactive Project Filters & Real GitHub Showcase**: Added 5 public GitHub repos (`devops-mastery-course`, `python-mastery-course`, `Bash-Shell-Scripting`, `MI-TV-launcher-apple-style`, `partydj`) alongside 4 enterprise case studies with category filter tabs (`All`, `Cloud & IoT`, `Courses`, `Apps`) and direct GitHub links.
+- [x] **Accessibility, Privacy & Cleanup**: Added `prefers-reduced-motion` support, trimmed unused Google Fonts weights, removed phone number from homepage/README (kept in `resume.html` only), deleted 31 unused legacy components, refreshed `README.md`, and added post-build verification (`npm run check`) to CI.
 - [x] **Agent Infrastructure**: Created `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `.agents/skills/`, and `TODO.md` for fast, autonomous updates.
 
 ---
 
 ## 🟡 In Progress / Active Backlog
 
-- [ ] **OG Meta Tags & Social Sharing Previews**: Verify Twitter Card and Open Graph preview image generation for rich social sharing cards.
-- [ ] **Mobile Performance Optimization**: Ensure touch target sizing and marquee frame rates stay at 60 FPS on lower-power mobile devices.
-- [ ] **Interactive Project Filters**: Add filter tags (e.g. AI / Web / Cloud) to the `TomCurvedShowcase` monitor.
-- [ ] **Lighthouse 100/100 Audit**: Run automated Lighthouse checks to ensure perfect scores across Performance, Accessibility, Best Practices, and SEO.
+- [ ] **Lighthouse 100/100 Audit**: Run automated Lighthouse checks across Performance, Accessibility, Best Practices, and SEO.
 
 ---
 

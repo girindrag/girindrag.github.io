@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { ArrowUpRight, Mail, Phone, Download } from 'lucide-react';
+import { ArrowUpRight, Mail, FileText } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from './Icons';
 import { soundEngine } from '../utils/audioEngine';
 
@@ -86,11 +86,13 @@ export default function TomFooterMarquee() {
               <span>{personal.email}</span>
             </a>
             <a
-              href={`tel:${personal.phone}`}
+              href="./resume.html"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[#8E8B83] hover:text-[#E7E1D7] flex items-center space-x-2 transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              <span>{personal.phone}</span>
+              <FileText className="w-4 h-4" />
+              <span>VIEW RESUME / FULL CONTACT</span>
             </a>
           </div>
 

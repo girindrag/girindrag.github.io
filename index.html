@@ -5,11 +5,72 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230B0B0B'/><text x='50' y='68' font-size='54' font-family='sans-serif' font-weight='900' fill='%23F34213' text-anchor='middle'>g.</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>GIRINDRA MOHAN.WORK — Cloud &amp; IoT Engineer / Team Lead</title>
-    <meta name="description" content="Portfolio of Girindra Mohan. Cloud &amp; IoT Engineer and Team Lead. 8+ years architecting enterprise Linux, Docker, Ansible, and Azure IoT." />
-    <!-- Editorial Fonts: Playfair Display (for the iconic italic 'O') + Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+    <meta name="description" content="Portfolio of Girindra Mohan — Cloud &amp; IoT Engineer and Team Lead based in Pune, India. 8+ years architecting enterprise Linux, Docker, Ansible, and Azure IoT systems." />
+    <link rel="canonical" href="https://girindrag.github.io/" />
+    <meta name="theme-color" content="#0B0B0B" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://girindrag.github.io/" />
+    <meta property="og:title" content="GIRINDRA MOHAN.WORK — Cloud &amp; IoT Engineer / Team Lead" />
+    <meta property="og:description" content="8+ years architecting resilient enterprise Linux, Docker, Ansible, Kubernetes, and Azure IoT infrastructure. Interactive radial dial, Skills Ring, and open-source courses." />
+    <meta property="og:image" content="https://girindrag.github.io/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Girindra Mohan — Cloud &amp; IoT Engineer / Team Lead portfolio preview" />
+    <meta property="og:site_name" content="GIRINDRA MOHAN.WORK" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@girindrag" />
+    <meta name="twitter:title" content="GIRINDRA MOHAN.WORK — Cloud &amp; IoT Engineer / Team Lead" />
+    <meta name="twitter:description" content="8+ years architecting resilient enterprise Linux, Docker, Ansible, Kubernetes, and Azure IoT infrastructure." />
+    <meta name="twitter:image" content="https://girindrag.github.io/og-preview.png" />
+
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Girindra Mohan",
+        "url": "https://girindrag.github.io/",
+        "jobTitle": "Cloud & IoT Engineer / Team Lead",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pune",
+          "addressCountry": "IN"
+        },
+        "email": "mailto:iamgirindra@gmail.com",
+        "sameAs": [
+          "https://www.linkedin.com/in/girindrag/",
+          "https://github.com/girindrag",
+          "https://twitter.com/girindrag"
+        ]
+      }
+    </script>
+
+    <!-- Prevent light/dark theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio_theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F8F6F0' : '#0B0B0B');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Editorial Fonts (trimmed to weights actually used) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   </head>
   <body class="bg-[#0B0B0B] text-[#E7E1D7] antialiased selection:bg-[#F34213] selection:text-[#0B0B0B] overflow-x-hidden">
     <div id="root"></div>
